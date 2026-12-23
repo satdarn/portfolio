@@ -1,7 +1,7 @@
 # satdarn portfolio
 
-Terminal-style portfolio for **Joseph Bronsten (`satdarn`)** — low-level systems, compilers,
-emulators and game engines.
+Terminal-style portfolio and resume for **Joseph Bronsten (`satdarn`)** — low-level systems,
+compilers, backend tools and game engines.
 
 Plain static HTML/CSS/JS. No build step, no dependencies, works straight from `file://`.
 
@@ -41,11 +41,21 @@ JetBrains Mono (400–800) and VT323 — license texts are alongside the files.
 
 `help`, `ls`, `ls -a`, `ls demos`, `open <project>`, `man <project>`, `cat <project>`,
 `cd <project>`, `demo <name>`, `demos`, `about`, `whoami`, `neofetch`, `contact`,
-`email`, `github`, `resume`, `theme [name]`, `clear`, `banner`.
+`email`, `github`, `resume [print]`, `cv`, `experience`, `theme [name]`, `clear`, `banner`.
 
 Tab completes commands, project names and demo names; ↑/↓ walks history; `/` focuses
-the prompt; `Esc` closes man pages and demos; links like `#/demo/ego` and `#/korn`
-are shareable.
+the prompt; `Esc` closes man pages and demos; links like `#/demo/ego`, `#/korn` and
+`#/resume` are shareable.
+
+## Resume
+
+`resume` / `cv` (or the **resume** top-bar button) opens a terminal-styled resume built
+from real data in `js/data.js` and the master resume in the backup `intern` project:
+UCSD Computer Engineering coursework, technical skills, experience and leadership,
+selected projects, and links. The button **print / save as PDF** uses the browser print
+dialog; `@media print` renders a clean two-page letter-size PDF (no terminal chrome).
+**copy plain text** puts an ATS-friendly text version on the clipboard. The personal
+phone number from the master resume is intentionally left off the public site.
 
 ## Live demos
 
@@ -53,6 +63,9 @@ All demos run entirely in the browser:
 
 - **ego** — a real assembler + 32-bit RISC emulator for the Ego ISA (encoding matches
   the Zig reference toolchain; presets: `hello.s`, `factorial.s`, `sum.s`).
+- **intern** — real Summer 2027 listings from the shipped `internships.db`, config
+  keyword scoring, status filters, and a rule-based preview of the resume-tailoring
+  pipeline using only master-resume facts.
 - **regex** — recursive-descent parser → Thompson ε-NFA → subset-construction DFA →
   step-wise matcher.
 - **vis** — bubble-sort visualizer (bars, comparisons, swaps).
@@ -67,14 +80,16 @@ such in the UI.
 ```
 index.html              shell (top bar, terminal, status bar, modal layer)
 css/style.css           themes, layout, demos, responsive + reduced-motion styles
-js/data.js              profile, projects, demos, archive (edit this to update content)
+js/data.js              profile, resume, projects, demos, archive (edit this to update content)
 js/terminal.js          boot sequence, shell commands, routing, modals, themes
 js/demos/*.js           interactive demos (ego-core.js is the assembler/emulator)
 assets/fonts/           JetBrains Mono + VT323 woff2 and OFL licenses
 ```
 
 To update content, edit `js/data.js` (`window.PF_DATA`). Demo ids in project entries
-must match keys in `DEMOS`.
+must match keys in `DEMOS`. The public resume lives in `RESUME`; keep it in sync with
+the master `resume.md` in the local `intern` repo and double-check any claim before
+publishing it.
 
 ## Deploy
 

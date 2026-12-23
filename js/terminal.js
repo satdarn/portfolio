@@ -9,6 +9,7 @@
   var PROJECTS = DATA.projects;
   var DEMOS = DATA.demos;
   var ARCHIVE = DATA.archive;
+  var RESUME = DATA.resume;
 
   var PROJECT_MAP = {};
   PROJECTS.forEach(function (p) { PROJECT_MAP[p.id] = p; });
@@ -18,7 +19,7 @@
     man: 'open', cat: 'open', cd: 'open',
     run: 'demo',
     cls: 'clear', whoami: 'about', email: 'contact',
-    github: 'contact', cv: 'resume', quit: 'exit', logout: 'exit',
+    github: 'contact', cv: 'resume', experience: 'resume', quit: 'exit', logout: 'exit',
     'just-lang': 'just'
   };
 
@@ -28,13 +29,26 @@
     'java': 'javaml', 'regex-engine': 'regex',
     'alpha': 'duel', 'fps': 'duel', 'alfio-fps': 'duel',
     'korn-os': 'korn', 'mini': 'minilang', 'mini-lang': 'minilang',
-    'py-net': 'pynetworklib', 'pynet': 'pynetworklib', 'networklib': 'pynetworklib'
+    'py-net': 'pynetworklib', 'pynet': 'pynetworklib', 'networklib': 'pynetworklib',
+    'tracker': 'intern', 'internship': 'intern', 'internship-tracker': 'intern',
+    'internship-tracker-and-resume-tailoring-service': 'intern', 'scraper': 'intern',
+    'resume-tailor': 'intern', 'resume-tool': 'intern',
+    'feeding': 'feedingsandiego', 'feeding-san-diego': 'feedingsandiego', 'fsd': 'feedingsandiego',
+    'week': 'planner', 'weekplanner': 'planner', 'week-planner': 'planner',
+    'waypoint-api': 'waypoint',
+    'draft': 'fantasy', 'fantasy-draft': 'fantasy', 'fantasy-draft-bot': 'fantasy',
+    'arena': 'arenads', 'arena-ds': 'arenads', 'arena_ds': 'arenads',
+    'jvm': 'myjvm', 'jvm-in-zig': 'myjvm', 'native-java': 'myjvm', 'native_java': 'myjvm',
+    'mp3': 'mp3player', 'mp3-player': 'mp3player', 'mp3_player': 'mp3player', 'pi-mp3': 'mp3player',
+    'hyprlm': 'hypr', 'hypr-lm': 'hypr', 'language-model': 'hypr'
   };
 
   var DEMO_ALIASES = {
     'ego-emu': 'ego', 'emu': 'ego', 'ego-cpu': 'ego',
     'sort': 'vis', 'sorting': 'vis', 'visualizer': 'vis',
-    'tokenizer': 'glyph', 'bpe-trainer': 'bpe', 'regex-engine': 'regex'
+    'tokenizer': 'glyph', 'bpe-trainer': 'bpe', 'regex-engine': 'regex',
+    'tracker': 'intern', 'internship': 'intern', 'resume-tool': 'intern',
+    'tailor': 'intern', 'jobs': 'intern'
   };
 
   var THEMES = ['macchiato', 'green', 'amber', 'dos'];
@@ -187,9 +201,9 @@
       ['demo <name>', 'run a live demo in the browser (alias: run)'],
       ['demos', 'list the live in-browser demos'],
       ['about', 'who is Joseph Bronsten? (alias: whoami)'],
+      ['resume [print]', 'view / print / save the resume as PDF (aliases: cv, experience)'],
       ['neofetch', 'profile + system summary'],
       ['contact', 'email, GitHub and availability (alias: email / github)'],
-      ['resume', 'how to get the PDF resume'],
       ['theme [macchiato|green|amber|dos]', 'change the color theme (default: macchiato)'],
       ['clear', 'clear the screen (Ctrl+L)'],
       ['banner', 'print the banner again']
@@ -301,15 +315,18 @@
       '<span class="about-key">name</span><span class="bright"><b>' + esc(PROFILE.name) + '</b> <span class="dim">(aka ' + esc(PROFILE.handle) + ')</span></span>' +
       '<span class="about-key">role</span><span>' + esc(PROFILE.role) + '</span>' +
       '<span class="about-key">bio</span><span>' + esc(PROFILE.bio) + '</span>' +
+      '<span class="about-key">school</span><span>' + esc(PROFILE.educationShort) + '</span>' +
+      '<span class="about-key">experience</span><span>' + esc(PROFILE.experienceShort) + '</span>' +
       '<span class="about-key">status</span><span class="ok">' + esc(PROFILE.status) + '</span>' +
       '<span class="about-key">building</span><span>' + esc(PROFILE.currently) + '</span>' +
       '<span class="about-key">into</span><span>' + tags(PROFILE.interests) + '</span>' +
       '<span class="about-key">stack</span><span>' + tags(PROFILE.languages) + '</span>' +
+      '<span class="about-key">resume</span><span><button class="link" data-cmd="resume">open / print resume</button> <span class="dim">— print-ready PDF view</span></span>' +
       '<span class="about-key">links</span><span><a href="mailto:' + esc(PROFILE.email) + '">' + esc(PROFILE.email) + '</a> <span class="dim">·</span> <a href="' + esc(PROFILE.github) + '" target="_blank" rel="noopener">github.com/satdarn</a></span>' +
       '</div>';
     block(html);
-    line('<span class="dim">I like building things that make computers legible: ISAs, emulators, compilers, kernels and the occasional game.</span>');
-    line('<span class="dim">Start with</span> <button class="link" data-cmd="open ego">open ego</button> <span class="dim">or</span> <button class="link" data-cmd="demos">demos</button><span class="dim">.</span>');
+    line('<span class="dim">I like building things that make computers legible: ISAs, emulators, compilers, kernels, backend tools and the occasional game.</span>');
+    line('<span class="dim">Hiring for Summer 2027?</span> <button class="link" data-cmd="resume">resume</button> <span class="dim">·</span> <button class="link" data-cmd="contact">contact</button> <span class="dim">· start with</span> <button class="link" data-cmd="open intern">open intern</button> <span class="dim">or</span> <button class="link" data-cmd="open ego">open ego</button><span class="dim">.</span>');
   }
 
   function cmdNeofetch() {
@@ -317,6 +334,7 @@
       '<span class="nf-key">user</span><span class="nf-val">' + esc(PROFILE.handle) + '@portfolio</span>' +
       '<span class="nf-key">name</span><span class="nf-val">' + esc(PROFILE.name) + '</span>' +
       '<span class="nf-key">role</span><span class="nf-val">' + esc(PROFILE.role) + '</span>' +
+      '<span class="nf-key">edu</span><span class="nf-val">' + esc(PROFILE.educationShort) + '</span>' +
       '<span class="nf-key">status</span><span class="nf-val ok">' + esc(PROFILE.status) + '</span>' +
       '<span class="nf-key">currently</span><span class="nf-val">' + esc(PROFILE.currently) + '</span>' +
       '<span class="nf-key">languages</span><span class="nf-val">' + esc(PROFILE.languages.join(', ')) + '</span>' +
@@ -337,17 +355,26 @@
       '<span class="contact-key">github</span>' +
       '<span class="contact-val"><a href="' + esc(PROFILE.github) + '" target="_blank" rel="noopener">github.com/satdarn</a></span>' +
       '<span class="contact-act"></span>' +
+      '<span class="contact-key">resume</span>' +
+      '<span class="contact-val"><button class="link" data-cmd="resume">open / print resume</button></span>' +
+      '<span class="contact-act"></span>' +
       '<span class="contact-key">status</span>' +
       '<span class="contact-val ok contact-wide">' + esc(PROFILE.status) + '</span>' +
       '</div>';
     block(html);
-    line('<span class="dim">Public repos: ego · ALFIO · glyph · vario · JUST-lang · Bootstrap · JavaML. Local-only projects (Korn, Duel, Regex, Vis, BPE, PyNetworkLib, Minilang) are available on request.</span>');
+    var pub = PROJECTS.filter(function (p) { return !!p.github; }).map(function (p) { return p.name; });
+    var local = PROJECTS.filter(function (p) { return !p.github; }).map(function (p) { return p.name; });
+    line('<span class="dim">Public repos: ' + esc(pub.join(' · ')) + '.</span>');
+    line('<span class="dim">Local-only projects (' + esc(local.join(', ')) + ') are available on request — source and demos.</span>');
     line('<span class="dim">Fastest way to reach me is email. Happy to walk through any project or do a live demo.</span>');
   }
 
-  function cmdResume() {
-    line('<span class="dim">resume:</span> a PDF resume is available on request — email <a href="mailto:' + esc(PROFILE.email) + '?subject=Resume%20request">' + esc(PROFILE.email) + '</a>');
-    line('<span class="dim">or get the short version right here:</span> <button class="link" data-cmd="about">about</button> <span class="dim">·</span> <button class="link" data-cmd="ls">ls</button> <span class="dim">·</span> <button class="link" data-cmd="open ego">open ego</button>');
+  function cmdResume(args) {
+    var wantPrint = args && args.length && (args[0] === 'print' || args[0] === '--print' || args[0] === '-p');
+    openResume();
+    if (wantPrint) {
+      setTimeout(function () { try { window.print(); } catch (e) {} }, 80);
+    }
   }
 
   function cmdTheme(args) {
@@ -537,13 +564,134 @@
     }
   }
 
-  function setWindow(html, title, isDemo) {
+  function setWindow(html, title, isDemo, isResume) {
     winTitle.textContent = title;
     winBody.innerHTML = html;
     winBody.scrollTop = 0;
     winEl.classList.toggle('is-demo', !!isDemo);
+    winEl.classList.toggle('is-resume', !!isResume);
+    document.body.classList.toggle('resume-open', !!isResume);
     winLayer.hidden = false;
     try { winEl.focus({ preventScroll: true }); } catch (e) { winEl.focus(); }
+  }
+
+  /* ---------- resume window ---------- */
+  function renderResume() {
+    var r = RESUME;
+    var h = '<article class="resume-page">';
+
+    h += '<div class="resume-actions">' +
+      '<button type="button" class="btn primary" data-print="1">&#9096; print / save as PDF</button>' +
+      '<button type="button" class="btn" data-copy-resume="1">copy plain text</button>' +
+      '<button type="button" class="btn" data-close="1">&larr; close</button>' +
+      '</div>';
+
+    h += '<header class="resume-head">' +
+      '<div class="resume-name">' + esc(PROFILE.name) + '</div>' +
+      '<div class="resume-role">Computer Engineering @ UC San Diego <span class="sep">·</span> low-level systems, compilers &amp; backend software</div>' +
+      '<div class="resume-contact">' +
+      '<span>' + esc(PROFILE.location) + '</span><span class="sep">·</span>' +
+      '<a href="mailto:' + esc(PROFILE.email) + '">' + esc(PROFILE.email) + '</a><span class="sep">·</span>' +
+      '<a href="' + esc(PROFILE.github) + '" target="_blank" rel="noopener">github.com/satdarn</a>' +
+      '</div>' +
+      '<div class="resume-status"><span class="ok">●</span> ' + esc(PROFILE.status) + '</div>' +
+      '</header>';
+
+    h += '<section class="resume-section"><h3>SUMMARY</h3><p>' + mdInline(r.summary) + '</p></section>';
+
+    h += '<section class="resume-section"><h3>EDUCATION</h3>';
+    r.education.forEach(function (ed) {
+      h += '<div class="resume-entry">' +
+        '<div class="resume-entry-head"><span class="resume-entry-title">' + esc(ed.school) + '</span>' +
+        (ed.dates ? '<span class="resume-entry-date">' + esc(ed.dates) + '</span>' : '') + '</div>' +
+        '<div class="resume-entry-sub">' + esc(ed.degree) + '</div>' +
+        (ed.details && ed.details.length ? '<ul class="resume-bullets">' + ed.details.map(function (d) { return '<li>' + mdInline(d) + '</li>'; }).join('') + '</ul>' : '') +
+        '</div>';
+    });
+    h += '</section>';
+
+    h += '<section class="resume-section"><h3>TECHNICAL SKILLS</h3><div class="resume-skills">';
+    r.skills.forEach(function (s) {
+      h += '<div class="resume-skill-row"><span class="resume-skill-group">' + esc(s.group) + '</span>' +
+        '<span class="resume-skill-items">' + s.items.map(function (it) { return '<span class="tag">' + esc(it) + '</span>'; }).join('') + '</span></div>';
+    });
+    h += '</div></section>';
+
+    h += '<section class="resume-section"><h3>PROJECTS</h3>';
+    r.projects.forEach(function (p) {
+      h += '<div class="resume-entry">' +
+        '<div class="resume-entry-head"><span><span class="resume-entry-title">' + esc(p.name) + '</span>' +
+        ' <span class="resume-entry-org">· ' + esc(p.stack) + '</span></span>' +
+        (p.link ? '<a class="resume-link" href="' + esc(p.link) + '" target="_blank" rel="noopener">' + esc(p.link.replace(/^https?:\/\//, '')) + ' ↗</a>' : '<span class="resume-entry-date">local repo</span>') +
+        '</div><ul class="resume-bullets">' +
+        p.bullets.map(function (b) { return '<li>' + mdInline(b) + '</li>'; }).join('') +
+        '</ul></div>';
+    });
+    h += '</section>';
+
+    h += '<section class="resume-section"><h3>EXPERIENCE &amp; LEADERSHIP</h3>';
+    r.experience.forEach(function (x) {
+      h += '<div class="resume-entry">' +
+        '<div class="resume-entry-head"><span class="resume-entry-title">' + esc(x.role) + ' <span class="resume-entry-org">· ' + esc(x.org) + '</span></span>' +
+        '<span class="resume-entry-date">' + esc(x.dates) + '</span></div>' +
+        '<ul class="resume-bullets">' +
+        x.bullets.map(function (b) { return '<li>' + mdInline(b) + '</li>'; }).join('') +
+        '</ul></div>';
+    });
+    h += '</section>';
+
+    if (r.additional) {
+      h += '<section class="resume-section"><h3>ADDITIONAL</h3><p class="resume-note">' + esc(r.additional) + '</p></section>';
+    }
+
+    h += '<div class="resume-foot"><span>' + esc(PROFILE.name) + ' — resume</span><span>updated ' + esc(r.updated) + '</span><span>satdarn portfolio</span></div>';
+    h += '</article>';
+    return h;
+  }
+
+  function resumePlainText() {
+    var r = RESUME;
+    var L = [];
+    L.push('JOSEPH BRONSTEN');
+    L.push(PROFILE.location + ' · ' + PROFILE.email + ' · github.com/satdarn');
+    L.push('Computer Engineering @ UC San Diego · low-level systems, compilers & backend software');
+    L.push(PROFILE.status);
+    L.push('');
+    L.push('SUMMARY');
+    L.push(r.summary);
+    L.push('');
+    L.push('EDUCATION');
+    r.education.forEach(function (ed) {
+      L.push(ed.school + (ed.dates ? ' — ' + ed.dates : ''));
+      L.push(ed.degree);
+      (ed.details || []).forEach(function (d) { L.push('- ' + d); });
+      L.push('');
+    });
+    L.push('TECHNICAL SKILLS');
+    r.skills.forEach(function (s) { L.push(s.group + ': ' + s.items.join(', ')); });
+    L.push('');
+    L.push('PROJECTS');
+    r.projects.forEach(function (p) {
+      L.push(p.name + ' · ' + p.stack + (p.link ? ' · ' + p.link : ''));
+      p.bullets.forEach(function (b) { L.push('- ' + b); });
+      L.push('');
+    });
+    L.push('EXPERIENCE & LEADERSHIP');
+    r.experience.forEach(function (x) {
+      L.push(x.role + ' — ' + x.org + ' — ' + x.dates);
+      x.bullets.forEach(function (b) { L.push('- ' + b); });
+      L.push('');
+    });
+    if (r.additional) { L.push('ADDITIONAL'); L.push(r.additional); L.push(''); }
+    return L.join('\n');
+  }
+
+  function openResume(opts) {
+    if (!opts || !opts.fromRoute) { navigate('#/resume'); return; }
+    if (state.currentView && state.currentView.type === 'resume') return;
+    cleanupActive();
+    state.currentView = { type: 'resume', id: 'resume' };
+    setWindow(renderResume(), 'resume — joseph bronsten', false, true);
   }
 
   function renderMan(p) {
@@ -623,7 +771,7 @@
     if (state.currentView && state.currentView.type === 'project' && state.currentView.id === id) return;
     cleanupActive();
     state.currentView = { type: 'project', id: id };
-    setWindow(renderMan(p), p.id + '(1) — ' + p.name.toLowerCase() + ' manual', false);
+    setWindow(renderMan(p), p.id + '(1) — ' + p.name.toLowerCase() + ' manual', false, false);
   }
 
   function openDemo(id, opts) {
@@ -632,7 +780,7 @@
     if (state.currentView && state.currentView.type === 'demo' && state.currentView.id === id) return;
     cleanupActive();
     state.currentView = { type: 'demo', id: id };
-    setWindow(renderDemoShell(id), DEMOS[id].title + ' — live demo', true);
+    setWindow(renderDemoShell(id), DEMOS[id].title + ' — live demo', true, false);
     var mount = winBody.querySelector('#demo-mount');
     if (!mount) return;
     var mod = window.PF_DEMOS && window.PF_DEMOS[id];
@@ -656,6 +804,8 @@
     winBody.innerHTML = '';
     winTitle.textContent = '';
     winEl.classList.remove('is-demo');
+    winEl.classList.remove('is-resume');
+    document.body.classList.remove('resume-open');
     state.currentView = null;
     if (!opts || !opts.fromRoute) {
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
@@ -675,6 +825,8 @@
       if (PROJECT_MAP[pid]) desired = { type: 'project', id: pid };
     } else if (PROJECT_MAP[h]) {
       desired = { type: 'project', id: h };
+    } else if (h === 'resume' || h === 'cv') {
+      desired = { type: 'resume', id: 'resume' };
     } else if (h === 'about' || h === 'contact' || h === 'demos') {
       if (state.currentView) closeWindow({ fromRoute: true });
       execute(h, { noHistory: false });
@@ -686,7 +838,8 @@
     }
     if (state.currentView && state.currentView.type === desired.type && state.currentView.id === desired.id) return;
     if (desired.type === 'project') openProject(desired.id, { fromRoute: true });
-    else openDemo(desired.id, { fromRoute: true });
+    else if (desired.type === 'demo') openDemo(desired.id, { fromRoute: true });
+    else if (desired.type === 'resume') openResume({ fromRoute: true });
   }
 
   /* ---------- clipboard ---------- */
@@ -728,11 +881,12 @@
     line('<span class="accent bright">' + esc(PROFILE.name) + '</span> <span class="dim">(' + esc(PROFILE.handle) + ')</span> — ' + esc(PROFILE.role) + '.');
     line('Currently building <button class="link" data-cmd="open ego">Ego</button> <span class="dim">— a 32-bit RISC ISA, emulator, assembler, compiler &amp; kernel, from scratch.</span>');
     line('<span class="ok">●</span> ' + esc(PROFILE.status) + '.');
+    line('<span class="accent2">▸</span> ' + esc(PROFILE.educationShort) + ' <span class="dim">·</span> IT support intern <span class="dim">·</span> <button class="link" data-cmd="resume">resume</button> <span class="dim">/ print</span>');
     line('&nbsp;');
     line('<span class="dim">Type</span> <button class="link" data-cmd="help">help</button> <span class="dim">for commands, or click anything here. Some projects have</span> <button class="link" data-cmd="demos">live demos</button> <span class="dim">you can run in the browser.</span>');
     execute('ls', { noHistory: true });
     line('&nbsp;');
-    line('<span class="dim">new here? try</span> <button class="link" data-cmd="open ego">open ego</button> <span class="dim">·</span> <button class="link" data-cmd="demo ego">demo ego</button> <span class="dim">·</span> <button class="link" data-cmd="about">about</button> <span class="dim">·</span> <button class="link" data-cmd="neofetch">neofetch</button>');
+    line('<span class="dim">new here? try</span> <button class="link" data-cmd="open ego">open ego</button> <span class="dim">·</span> <button class="link" data-cmd="demo ego">demo ego</button> <span class="dim">·</span> <button class="link" data-cmd="about">about</button> <span class="dim">·</span> <button class="link" data-cmd="resume">resume</button> <span class="dim">·</span> <button class="link" data-cmd="neofetch">neofetch</button>');
   }
 
   function finishBoot() {
@@ -836,6 +990,19 @@
   }
 
   function onDocumentClick(e) {
+    // print / copy resume buttons
+    var printBtn = e.target.closest ? e.target.closest('[data-print]') : null;
+    if (printBtn) {
+      e.preventDefault();
+      try { window.print(); } catch (err) {}
+      return;
+    }
+    var copyResumeBtn = e.target.closest ? e.target.closest('[data-copy-resume]') : null;
+    if (copyResumeBtn) {
+      e.preventDefault();
+      copyText(resumePlainText(), copyResumeBtn);
+      return;
+    }
     // copy-to-clipboard buttons
     var copyBtn = e.target.closest ? e.target.closest('[data-copy]') : null;
     if (copyBtn) {
