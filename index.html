@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Joseph Bronsten (satdarn) — systems, compilers &amp; low-level software</title>
+  <meta name="description" content="Portfolio of Joseph Bronsten (satdarn): low-level systems, compilers, operating systems and game engines. Ego, Korn, ALFIO, Glyph, Vario and live in-browser demos.">
+  <meta name="author" content="Joseph Bronsten">
+  <meta name="theme-color" content="#24273a">
+  <meta property="og:title" content="Joseph Bronsten (satdarn) — systems, compilers &amp; low-level software">
+  <meta property="og:description" content="A from-scratch computing stack, an x86_64 hobby OS, compilers and live retro demos you can run in the browser.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e2030'/%3E%3Crect x='1.5' y='1.5' width='61' height='61' rx='12.5' fill='none' stroke='%23c6a0f6' stroke-width='3'/%3E%3Ctext x='12' y='43' font-family='monospace' font-size='32' font-weight='bold' fill='%23c6a0f6'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="macchiato">
+  <a class="skip-link" href="#cmd">Skip to terminal input</a>
+
+  <div class="crt" id="crt">
+    <div class="screen">
+
+      <header class="topbar">
+        <div class="topbar-brand" aria-hidden="true">
+          <span class="led"></span>
+          <span class="brand-text"><span class="brand-user">satdarn@portfolio</span><span class="brand-path">:~</span></span>
+        </div>
+        <nav class="menubar" aria-label="Sections">
+          <button type="button" class="menu-btn" data-cmd="about">about</button>
+          <button type="button" class="menu-btn" data-cmd="ls">projects</button>
+          <button type="button" class="menu-btn" data-cmd="demos">demos</button>
+          <button type="button" class="menu-btn" data-cmd="contact">contact</button>
+        </nav>
+        <div class="topbar-right">
+          <button type="button" class="theme-btn" id="theme-btn" title="Cycle color theme (or type: theme)">[theme: macchiato]</button>
+        </div>
+      </header>
+
+      <main class="terminal" id="terminal" tabindex="-1" aria-label="Interactive terminal">
+        <div class="boot" id="boot" hidden aria-hidden="true"></div>
+        <div class="output" id="output" role="log" aria-label="Terminal output"></div>
+        <div class="inputline" id="inputline" hidden>
+          <span class="ps1" aria-hidden="true"><span class="ps-user">satdarn@portfolio</span><span class="ps-sep">:</span><span class="ps-path">~</span><span class="ps-sigil">$</span></span>
+          <span class="input-wrap">
+            <span class="typed" id="typed" aria-hidden="true"></span><span class="cursor" aria-hidden="true">█</span>
+            <input id="cmd" class="cmd-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command — type help for a list">
+          </span>
+        </div>
+      </main>
+
+      <footer class="statusbar">
+        <div class="quick" id="quick" aria-label="Quick commands">
+          <span class="quick-label">try:</span>
+          <button type="button" class="qbtn" data-cmd="help">help</button>
+          <button type="button" class="qbtn" data-cmd="ls">ls</button>
+          <button type="button" class="qbtn" data-cmd="demos">demos</button>
+          <button type="button" class="qbtn" data-cmd="about">about</button>
+          <button type="button" class="qbtn" data-cmd="neofetch">neofetch</button>
+          <button type="button" class="qbtn" data-cmd="contact">contact</button>
+          <button type="button" class="qbtn" data-cmd="clear">clear</button>
+        </div>
+        <div class="status-right" aria-hidden="true"><span class="dim">tty1</span> <span id="clock">--:--:--</span></div>
+      </footer>
+
+    </div>
+  </div>
+
+  <div class="window-layer" id="window-layer" hidden>
+    <div class="window" id="window" role="dialog" aria-modal="true" aria-labelledby="win-title" tabindex="-1">
+      <div class="window-bar">
+        <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="window-title" id="win-title"></span>
+        <button type="button" class="win-close" id="win-close" aria-label="Close window">[x]</button>
+      </div>
+      <div class="window-body" id="win-body"></div>
+    </div>
+  </div>
+
+  <noscript>
+    <div style="padding:24px;max-width:80ch;margin:0 auto;font-family:'JetBrains Mono',ui-monospace,monospace;color:#cad3f5;background:#24273a;line-height:1.6">
+      <h1 style="color:#c6a0f6">Joseph Bronsten (satdarn)</h1>
+      <p>Low-level systems, compilers &amp; game engines. Seeking a Summer 2027 software engineering internship.</p>
+      <p>Email: <a style="color:#8aadf4" href="mailto:josephbronsten@gmail.com">josephbronsten@gmail.com</a> · GitHub: <a style="color:#8aadf4" href="https://github.com/satdarn">github.com/satdarn</a></p>
+      <h2 style="color:#c6a0f6">Selected projects</h2>
+      <ul>
+        <li><a style="color:#8aadf4" href="https://github.com/satdarn/ego">Ego</a> — a complete computing stack from scratch: 32-bit RISC ISA, emulator, assembler, compiler, kernel (Zig).</li>
+        <li><strong>Korn</strong> — x86_64 hobby OS: higher-half kernel, paging, ELF64 loader, ring 3, syscalls, VGA/serial console (C + asm).</li>
+        <li><a style="color:#8aadf4" href="https://github.com/satdarn/ALFIO">ALFIO</a> — minimalist compiled systems language in Zig targeting x86_64 with a raw-syscall stdlib.</li>
+        <li><a style="color:#8aadf4" href="https://github.com/satdarn/glyph">Glyph</a> — toy browser engine in Zig: WHATWG-style HTML tokenizer and DOM parser.</li>
+        <li><a style="color:#8aadf4" href="https://github.com/satdarn/vario">Vario</a> — statically typed compiler in C with objects, tagged unions and slices.</li>
+        <li><strong>Duel</strong> — multiplayer 64-tick arena FPS in Zig + raylib with UDP netcode.</li>
+        <li><strong>Regex</strong>, <strong>Vis</strong>, <strong>BPE</strong>, <strong>JUST-lang</strong>, <strong>Bootstrap</strong>, <strong>JavaML</strong>, <strong>Minilang</strong> — more at <a style="color:#8aadf4" href="https://github.com/satdarn">github.com/satdarn</a>.</li>
+      </ul>
+      <p>Enable JavaScript for the interactive terminal and live in-browser demos (Ego CPU emulator, NFA→DFA regex engine, sorting visualizer, BPE trainer, HTML tokenizer).</p>
+    </div>
+  </noscript>
+
+  <script src="js/data.js"></script>
+  <script src="js/demos/ego-core.js"></script>
+  <script src="js/demos/ego.js"></script>
+  <script src="js/demos/regex.js"></script>
+  <script src="js/demos/vis.js"></script>
+  <script src="js/demos/bpe.js"></script>
+  <script src="js/demos/glyph.js"></script>
+  <script src="js/terminal.js"></script>
+</body>
+</html>
