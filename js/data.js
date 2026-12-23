@@ -262,7 +262,7 @@
       status: 'active',
       featured: true,
       stack: ['C', 'x86_64 assembly', 'Multiboot2', 'Paging', 'ELF64', 'Ring 3'],
-      github: null,
+      github: 'https://github.com/satdarn/korn',
       demo: null,
       summary: 'Boots via Multiboot2 into a higher-half long-mode kernel, loads ELF64 programs into their own ring-3 address spaces, and runs a userspace shell.',
       description: [
@@ -291,7 +291,7 @@
           ]
         }
       ],
-      sourceNote: 'Local git repository (not pushed to GitHub yet). Happy to walk through the source or demo it in QEMU.'
+      sourceNote: 'Public on GitHub — satdarn/korn. Happy to walk through the source or demo it in QEMU.'
     },
     {
       id: 'alfio',
@@ -673,7 +673,7 @@
       status: 'wip',
       featured: false,
       stack: ['Python', 'Flask', 'SQLite', 'Gunicorn', 'pytest'],
-      github: null,
+      github: 'https://github.com/satdarn/waypoint',
       demo: null,
       summary: 'An API-first personal task and schedule manager: strict JSON contracts, transactional migrations, careful timezone handling and a thick test suite.',
       description: [
@@ -688,7 +688,7 @@
         '853 lines of pytest tests using a temp DB per test and a fixed injectable clock; Gunicorn/WSGI entry point',
         'Next: events/recurrence/agenda, worker, Bash CLI, web UI'
       ],
-      sourceNote: 'Local repository — source available on request.'
+      sourceNote: 'Public on GitHub — satdarn/waypoint.'
     },
     {
       id: 'fantasy',
@@ -700,7 +700,7 @@
       status: 'wip',
       featured: false,
       stack: ['Python', 'pytest', 'NumPy / pandas', 'Optimization', 'Scoring models'],
-      github: null,
+      github: 'https://github.com/satdarn/fantasy_draft_bot_2026',
       demo: null,
       summary: 'A league-specific fantasy football decision-support engine: full PPR scoring, replacement-level player valuation and draft recommendations.',
       description: [
@@ -715,7 +715,7 @@
         '~670 lines of Python across a `src/fantasy/` package; pytest suite for scoring and data; pyproject with NumPy/pandas',
         'Status: draft optimizer core implemented; live draft assistant and in-season optimization planned'
       ],
-      sourceNote: 'Local repository — source available on request.'
+      sourceNote: 'Public on GitHub — satdarn/fantasy_draft_bot_2026.'
     },
     {
       id: 'arenads',
@@ -727,7 +727,7 @@
       status: 'done',
       featured: false,
       stack: ['C', 'Arena allocator', 'Dynamic arrays', 'Hash maps', 'Testing'],
-      github: null,
+      github: 'https://github.com/satdarn/arena_ds',
       demo: null,
       summary: 'A single-header C data-structure library: an arena allocator, dynamic arrays and hash maps/string maps loosely modeled on stb_ds, with a standalone test harness.',
       description: [
@@ -739,9 +739,9 @@
         'Arena blocks, aligned allocations and oversized-block handling',
         'Dynamic arrays and hash maps / string maps with an stb_ds-inspired API',
         '370-line standalone test harness (assert-style checks with pass/fail summary)',
-        'Local repository — source available on request'
+        'Builds with `make`; the test harness passes 3,277 checks'
       ],
-      sourceNote: 'Local repository — source available on request.'
+      sourceNote: 'Public on GitHub — satdarn/arena_ds.'
     },
     {
       id: 'myjvm',
@@ -804,7 +804,7 @@
       status: 'beta',
       featured: false,
       stack: ['C', 'pthreads', 'BPE tokenizer', 'Hash maps', 'Serialization', 'Sampling'],
-      github: null,
+      github: 'https://github.com/satdarn/hypr',
       demo: null,
       summary: 'A compact text model in C: train BPE merges on a corpus, compile token transitions, then sample continuations with temperature.',
       description: [
@@ -816,10 +816,9 @@
         'Model compilation from token transitions to cumulative probability tables; recursive token expansion',
         'Temperature sampling with xorshift RNG + greedy decoding; seed encoding and token output',
         'Model serialization/deserialization; corpus helper scripts',
-        '~1.9k lines of C across cli/train/run/model/serialize/common modules',
-        'Local repository — source available on request'
+        '~1.9k lines of C across cli/train/run/model/serialize/common modules'
       ],
-      sourceNote: 'Local repository — source available on request.'
+      sourceNote: 'Public on GitHub — satdarn/hypr.'
     }
   ];
 
