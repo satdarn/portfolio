@@ -39,13 +39,13 @@
 
   var THEMES = ['macchiato', 'green', 'amber', 'dos'];
 
+  /* figlet -f slant — hand-drawn ASCII, slightly scuffed on purpose */
   var BANNER = [
-    '███████╗ █████╗ ████████╗██████╗  █████╗ ██████╗ ███╗   ██╗',
-    '██╔════╝██╔══██╗╚══██╔══╝██╔══██╗██╔══██╗██╔══██╗████╗  ██║',
-    '███████╗███████║   ██║   ██║  ██║███████║██████╔╝██╔██╗ ██║',
-    '╚════██║██╔══██║   ██║   ██║  ██║██╔══██║██╔══██╗██║╚██╗██║',
-    '███████║██║  ██║   ██║   ██████╔╝██║  ██║██║  ██║██║ ╚████║',
-    '╚══════╝╚═╝  ╚═╝   ╚═╝   ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝'
+    '       ______  _____ __________  __  __   ____  ____  ____  _   ____________________   __',
+    '      / / __ \\/ ___// ____/ __ \\/ / / /  / __ )/ __ \\/ __ \\/ | / / ___/_  __/ ____/ | / /',
+    ' __  / / / / /\\__ \\/ __/ / /_/ / /_/ /  / __  / /_/ / / / /  |/ /\\__ \\ / / / /___/ /|/ /',
+    '/ /_/ / /_/ /___/ / /___/ ____/ __  /  / /_/ / _, _/ /_/ / /|  /___/ // / / /___/ /|  /',
+    '\\____/\\____//____/_____/_/   /_/ /_/  /_____/_/ |_|\\____/_/ |_//____//_/ /_____/_/ |_/'
   ].join('\n');
 
   var LOGO_S = [
@@ -61,7 +61,7 @@
   ].join('\n');
 
   var BOOT_LINES = [
-    { html: '<span class="accent">SATDARN BIOS v1.0</span> — Joseph Bronsten', delay: 110 },
+    { html: '<span class="accent">JOSEPH BRONSTEN BIOS v1.0</span> — satdarn', delay: 110 },
     { html: '<span class="dim">CPU  :</span> low-level systems / compilers / game engines', delay: 110 },
     { html: '<span class="dim">MEM  :</span> 65536K OK', delay: 100 },
     { html: '<span class="dim">PROBE:</span> zig ....... ok &nbsp; gcc ....... ok &nbsp; raylib .... ok &nbsp; qemu ...... ok', delay: 130 },
@@ -367,7 +367,7 @@
   }
 
   function cmdBanner() {
-    block('<pre class="banner">' + esc(BANNER) + '</pre>');
+    bannerBlock();
     line('<span class="dim">' + esc(PROFILE.name) + ' (' + esc(PROFILE.handle) + ') — ' + esc(PROFILE.role) + '</span>');
   }
 
@@ -717,9 +717,14 @@
      Boot + welcome
      ========================================================================== */
 
+  function bannerBlock() {
+    block('<div class="banner-wrap"><pre class="banner">' + esc(BANNER) + '</pre>' +
+      '<div class="banner-sub"><span class="dim">//</span> satdarn</div></div>');
+  }
+
   function renderWelcome() {
     outputEl.innerHTML = '';
-    block('<pre class="banner">' + esc(BANNER) + '</pre>');
+    bannerBlock();
     line('<span class="accent bright">' + esc(PROFILE.name) + '</span> <span class="dim">(' + esc(PROFILE.handle) + ')</span> — ' + esc(PROFILE.role) + '.');
     line('Currently building <button class="link" data-cmd="open ego">Ego</button> <span class="dim">— a 32-bit RISC ISA, emulator, assembler, compiler &amp; kernel, from scratch.</span>');
     line('<span class="ok">●</span> ' + esc(PROFILE.status) + '.');

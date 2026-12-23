@@ -391,21 +391,31 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .warn { color: var(--accent); }
 .bright { color: var(--fg-bright); }
 
+.banner-wrap { margin: 0 0 3px; }
 .banner {
   font-family: var(--font-display);
   color: var(--fg-bright);
-  font-size: clamp(8px, min(1.55vw + 5px, 2.3vh), 22px);
+  /* figlet banner is 89 columns: VT323 is 0.4em/char */
+  font-size: clamp(5px, min(calc((100vw - 44px) / 36), 2.3vh), 22px);
   line-height: 1.02;
   white-space: pre;
   overflow: hidden;
   text-shadow: 0 0 12px var(--glow);
-  margin: 0 0 6px;
+  margin: 0;
   letter-spacing: 0;
 }
 .banner.small { margin-bottom: 4px; }
-/* JetBrains Mono is wider than VT323: size the 6-line figlet to fit the viewport width */
+.banner-sub {
+  font-size: 12px;
+  line-height: 1.2;
+  margin: 1px 0 0 2px;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+.banner-sub .dim { color: var(--dim); }
+/* JetBrains Mono is wider than VT323: 0.6em/char × 89 columns */
 body[data-theme="macchiato"] .banner {
-  font-size: clamp(6.5px, min(calc((100vw - 44px) / 38.5), 2.3vh), 22px);
+  font-size: clamp(4px, min(calc((100vw - 44px) / 54), 2.3vh), 22px);
 }
 
 .output[role="log"] > .line,
